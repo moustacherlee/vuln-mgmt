@@ -114,12 +114,7 @@ def create_app() -> FastAPI:
 
     @app.get("/")
     def index():
-        # 主工作台页面，鉴权由前端 token 校验 + API 401 双重保障
         return FileResponse(STATIC_DIR / "index.html")
-
-    @app.get("/login")
-    def login_page():
-        return FileResponse(STATIC_DIR / "login.html")
 
     @app.post("/api/auth/login", response_model=TokenResponse)
     def login(body: LoginRequest, db: Session = Depends(get_db)):
@@ -956,6 +951,14 @@ def create_app() -> FastAPI:
         if not system_service.delete_record(db, system, record_id, user):
             raise HTTPException(404, "记录不存在")
         return {"ok": True}
+
+    # SPA catch-all: serve index.html for client-side routing (must be last route)
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = STATIC_DIR / full_path
+        if file_path.is_file() and full_path != "index.html":
+            return FileResponse(file_path)
+        return FileResponse(STATIC_DIR / "index.html")
 
     return app
 

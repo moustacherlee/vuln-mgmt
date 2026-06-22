@@ -29,3 +29,7 @@ backups/
 Thumbs.db
 *.bak
 *.tmp
+
+# ── Vue / Node ──
+node_modules/
+vue-frontend/dist/

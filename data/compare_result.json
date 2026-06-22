@@ -1,0 +1,568 @@
+{
+  "original_file": "D:\\Cursor WorkSpace\\漏洞管理\\data\\compare_orig.xlsx",
+  "test_file": "D:\\Cursor WorkSpace\\漏洞管理\\data\\compare_test.xlsx",
+  "counts": {
+    "original_rows": 71,
+    "test_rows": 52,
+    "unchanged": 50,
+    "disappeared": 19,
+    "appeared": 0
+  },
+  "unchanged": [
+    {
+      "漏洞ID": "7994439555",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.88",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "001464067135fef42dfa81ee6b03d3467cbb23edaee9d013109be4be6aed7811"
+    },
+    {
+      "漏洞ID": "7905823173",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.90",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "050d9ea0b39da045568fd924e0fe7383b9006056e4ea970700dff37db7a7f5fa"
+    },
+    {
+      "漏洞ID": "8033761463",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.121",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "06f91f67f78f07a571867b2cb62c18091320723df074952fcff50ccbf9caf1bb"
+    },
+    {
+      "漏洞ID": "7905380534",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.201",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "0ba05f64eecedc78780324eee7abbc8fce321691c8849198693939694cbbaf36"
+    },
+    {
+      "漏洞ID": "8033900237",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.96",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "1240ed725dc113bedc71f991452448e095832b92fbb27d411905643dc5bb7a30"
+    },
+    {
+      "漏洞ID": "6926273282",
+      "CVE": "CVE-2024-22259",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Spring Web UriComponentsBuilder URL解析不当漏洞（CVE-2024-22259）",
+      "match_key": "160934e3394bab64a4735ea93d6e7f0f9d5741f73fff3c95692d332dd229473d"
+    },
+    {
+      "漏洞ID": "8033459620",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.181",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "235402f612affd6398d53628353ceec4f79f4ac1c8dd38d2a7d246ba72c5bbb7"
+    },
+    {
+      "漏洞ID": "8033460932",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.205",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "3690435096bd38700519562f073a323e98f8aca633e559fddc24090347d7670d"
+    },
+    {
+      "漏洞ID": "7103897511",
+      "CVE": "CVE-2025-55752",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Apache Tomcat RewriteValve 目录穿越漏洞 (CVE-2025-55752)",
+      "match_key": "3cde07ddefda953d9c838931f48f77c51c81491a3f9ee6ac097d9d8c43294fc2"
+    },
+    {
+      "漏洞ID": "7847872555",
+      "CVE": "CVE-2026-34197",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.3.95",
+      "漏洞名称": "Apache ActiveMQ jolokia 代码执行漏洞（CVE-2026-34197）",
+      "match_key": "416010fcd2aa3a6d002924346a7934841a8a37d3c84566d5347c09eedc5d5a57"
+    },
+    {
+      "漏洞ID": "8033761922",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.0.179",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "4bc653f93d7c2aa2983c63f67eb823657d67227985fb79f6d13dc726368205d0"
+    },
+    {
+      "漏洞ID": "7905552645",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.203",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "5a95997d5d35088f3c00596efeb79d35dba9c23cf487356910680eab5d2ce8c5"
+    },
+    {
+      "漏洞ID": "6926372922",
+      "CVE": "CVE-2023-24998",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Apache Commons FileUpload <1.5 存在拒绝服务漏洞",
+      "match_key": "5edf210e86142627d3535ce1e298f708a847063a5eab3bd94eca582ff4e95618"
+    },
+    {
+      "漏洞ID": "8033556534",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.0.178",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "5fdc1b22ea84f2e2979bde324f1cd27ac508544e9b88075c66995a34a692ff9e"
+    },
+    {
+      "漏洞ID": "8033377191",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.182",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "6095db294dca52bf4846bd3d489449b91bf4f6b3c6773f40375ed3b77183d096"
+    },
+    {
+      "漏洞ID": "7994540985",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.90",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "64dac98e0aa1d839e901e95143c7a71fdd281c992dedc65fe4faef51c8a5c09e"
+    },
+    {
+      "漏洞ID": "8033299751",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.183",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "6a8a9c8a30aa3742bfc253a5655040e6aa0dbd973b09fafd053e82a1c6c76354"
+    },
+    {
+      "漏洞ID": "6926273286",
+      "CVE": "CVE-2023-25194",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Apache Kafka Connect 远程代码执行漏洞（CVE-2023-25194）",
+      "match_key": "6b95d86ae6a35aaefc276fe0018a443c5dcd9e24c65fb34e22467b5d19cb2d9e"
+    },
+    {
+      "漏洞ID": "8033680380",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.88",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "6db273e20e594ead8510c8f3373aa6ea73ba392069de74eac683160db4cbfe2b"
+    },
+    {
+      "漏洞ID": "8033557592",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.90",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "6e3e63a223916cfe1ec34450fd3a6455e97b85fbbb887e72f03bc86ed6589a9d"
+    },
+    {
+      "漏洞ID": "7994198983",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.87",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "77055ae9b07015c5800a1358bfb124b9dd9af6623dd9d4803dd50530b1209767"
+    },
+    {
+      "漏洞ID": "7994375961",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.97",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "785d25dde455e2541bd69aa77b6d4e49458a1d88b633bdda75da25dc087d670b"
+    },
+    {
+      "漏洞ID": "8033763084",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.97",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "893aa0d69d91f3b13bf223c0efc90bfcbd92698db489e99173348c53f938048a"
+    },
+    {
+      "漏洞ID": "7905183664",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.183",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "90acad05f97721eceee05a1bb387f24be887e35016ae9a09d2eeb0159a49bfbd"
+    },
+    {
+      "漏洞ID": "7905823478",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.205",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "99ca91576bba1b4def48762db3e8e1c87736833b2cf71e2e673527b05e1a752e"
+    },
+    {
+      "漏洞ID": "7994700184",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.203",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "9a6e4f428e28a005d715ec40c65d37ae5728f5bfa2974fda37be12ed77aa5409"
+    },
+    {
+      "漏洞ID": "7905639954",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.202",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "9aff8c6f1fbc256257dda97082ff4e2fa1d0fff2bc69a0f37f745dc9c953bae7"
+    },
+    {
+      "漏洞ID": "7905727021",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.122",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "9b23180855f41df779d5b93aad8c6c449dee7421961d00866b703e2ce61946c1"
+    },
+    {
+      "漏洞ID": "7994198656",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.122",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "a088391809b25d902f44b12f9ccb5f4069429c06405d8dd2e1ead039f2a92de6"
+    },
+    {
+      "漏洞ID": "8033557977",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.123",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "a57dabcaff3ba61ce830d822ca9c88822e821be3bac9cd6fef8b645c3610d9c3"
+    },
+    {
+      "漏洞ID": "7905640370",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.97",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "ab4bf3f28a22f2c5f8e20dadbbbaf2383c4a4b2b3b5dd222e73106b6a1ef2147"
+    },
+    {
+      "漏洞ID": "7905727413",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.88",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "adb021466fc565dbd35d4d7cf922595992fabc4b8094ccb0a10f27efc1df9e13"
+    },
+    {
+      "漏洞ID": "8033836549",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.187",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "ae4dc0fd806272ba41eba68dc38281807a6a215b3ab673a5ff252aa44839fc0d"
+    },
+    {
+      "漏洞ID": "6926273279",
+      "CVE": "CVE-2024-22243",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Spring Web UriComponentsBuilder URL解析不当漏洞（CVE-2024-22243）",
+      "match_key": "b005b2a0d72aec1aca8a10fc64b3734c72c121e714e377fffde3fe8492fda54a"
+    },
+    {
+      "漏洞ID": "7994253360",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.205",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "b8fb52ce04bef1db4f851cea6899e6cdc2c7c733e026f5652d8a73bc85f0d03f"
+    },
+    {
+      "漏洞ID": "7847872554",
+      "CVE": "CVE-2025-49844",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.3.95",
+      "漏洞名称": "Redis LUA UAF 远程代码执行漏洞（CVE-2025-49844）",
+      "match_key": "c4135021e9bc287a4944979bd8be06762b2e079458e93770a472baa358c8c0b4"
+    },
+    {
+      "漏洞ID": "7993899582",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.202",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "ce293d12e371b4eef77f1b1fb779f451987854a710201f7561bc841062a3396e"
+    },
+    {
+      "漏洞ID": "7905639117",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.96",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "d098f613f69ebc93ad64996a31030ed2371c6b6664177836d01aaf523765a6b1"
+    },
+    {
+      "漏洞ID": "7994540751",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.201",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "d742e4a4e57f2c46b468b6725032edd954bc3d46464fda87568b601e0541cfe7"
+    },
+    {
+      "漏洞ID": "7994604850",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.96",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "db64bf8be7cc57c4f3a1975606877f0e8199a85bcbc7dc8fb174654984e3942a"
+    },
+    {
+      "漏洞ID": "7994604033",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.183",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "e030ab8ec78fd88cbff4d2f21d17fd1ec564f751f4a89d5cc017828fc9f27916"
+    },
+    {
+      "漏洞ID": "8033680410",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.122",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "e5591b82ce0403b21d345dd8dc35b3f12c56b62ead48bcbba4c1812e1d1f2018"
+    },
+    {
+      "漏洞ID": "6927111994",
+      "CVE": "CVE-2023-20860",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Spring Framework 特殊匹配模式下身份认证绕过漏洞（CVE-2023-20860）",
+      "match_key": "e6ea73f2cacbae5d8f657285d3600dcfd79ba82b0986e0681aac63254473fecc"
+    },
+    {
+      "漏洞ID": "8033460610",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.201",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "e9a2627a25c871c07d42b39f545def6fd72ae493fd7b60f60975a2f9b8e2d9c2"
+    },
+    {
+      "漏洞ID": "6927207923",
+      "CVE": "CVE-2024-38809",
+      "容器/工作负载": "-",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "Spring Framework ETags 解析拒绝服务漏洞（CVE-2024-38809）",
+      "match_key": "f5b64b62cbaab40bf3fd5bd9eaa07e9652dd8a61f3bcffb2293fb8bc31485074"
+    },
+    {
+      "漏洞ID": "7905552414",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.87",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "f626e654cc1e74562ad4cdbb98f637ce053476a62384a0545d39d5eb3f7f79e9"
+    },
+    {
+      "漏洞ID": "8033377357",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "f6bc2775c54bb12f37698c25c06b32c250cb461a6e9397c5d9e3c8a9ad8bb927"
+    },
+    {
+      "漏洞ID": "8033378057",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.202",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "f6c62500cd29dda7cae58b2c7c696f1f1396a8ed0a6c32271fca5bf8e7e656a0"
+    },
+    {
+      "漏洞ID": "8033836662",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.2.203",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "fa38975a1a81974f6e70fb89acaf5b600032bcee42b10fb3acacd6a9088b5aef"
+    },
+    {
+      "漏洞ID": "8033761629",
+      "CVE": "CVE-2026-43284",
+      "容器/工作负载": "",
+      "资产IP": "10.84.3.87",
+      "漏洞名称": "ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "fbe26e6ae8ea4d03ef032b9db128581dca3afea72e3707a33850476c2281823f"
+    }
+  ],
+  "disappeared": [
+    {
+      "漏洞ID": "7994198452",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.121",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "28e0bd7dc4549fc904a3b980001c5a08e755c52607cbb4da4f6ae90096bc1205"
+    },
+    {
+      "漏洞ID": "7905901820",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.187",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "37611e8f51d347547cf18b89bf3880e5791db6a8839ec52a6b4aa0b6449f4261"
+    },
+    {
+      "漏洞ID": "7994603982",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.0.179",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "38b21eab1916d548ab9dfe1f185361493af476683c500ac02ec5e93842fbb2b9"
+    },
+    {
+      "漏洞ID": "7905552157",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.181",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "4b145e30e36d103f8f0f753f094a61cd708f11b27a5a920a12453942f88d6cd6"
+    },
+    {
+      "漏洞ID": "7905727156",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.0.179",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "4f7c37efb08f2e2521fd4f332ee12e0d9d29394ad18e17dda982a0d879f24d13"
+    },
+    {
+      "漏洞ID": "7994603849",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.182",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "5ed2d64b846af38fc49bb621d60dbf77d22c65b33de69c3f2eaef58e63033277"
+    },
+    {
+      "漏洞ID": "8034964930",
+      "CVE": "CVE-2026-42945",
+      "容器/工作负载": "b813d4cd504debcb5c26f48a32a8aa2787725374e8655a0bf5d228977277ab2c",
+      "资产IP": "10.84.6.183",
+      "漏洞名称": "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞 (CVE-2026-42945)",
+      "match_key": "658af29307910b9f3ae6b74c58ba0966ad16a6f7ebcc04c02d6cbc5ba6d761de"
+    },
+    {
+      "漏洞ID": "7993899605",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.187",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "6faf4363f59f91067fa10c9942f1861a4273d35ae88f47b60e1da144e6effa2f"
+    },
+    {
+      "漏洞ID": "8035069187",
+      "CVE": "CVE-2026-42945",
+      "容器/工作负载": "1da4d50f31efda984537e1c65826ed58d1d4924d9728ddebd3947200e7990acb",
+      "资产IP": "10.84.2.203",
+      "漏洞名称": "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞 (CVE-2026-42945)",
+      "match_key": "747f3bc9a8ad1a619ae62e6cc0b2ddfc2e8cddde73489baf209b7ce56df173e8"
+    },
+    {
+      "漏洞ID": "8035410555",
+      "CVE": "CVE-2026-42945",
+      "容器/工作负载": "1a92b9c434398122d993cfbb245be7e022311c51ef37380a394f10873fbed747",
+      "资产IP": "10.84.3.96",
+      "漏洞名称": "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞 (CVE-2026-42945)",
+      "match_key": "87490be669e93ebbc0e6e7eb2eb575639ff7d0f4638661ad4d2d06bd864c670e"
+    },
+    {
+      "漏洞ID": "7994374562",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.181",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "8cea8ec1f1f099f0f67e702c2696598afd87e2be901d403a8697ee63b12dc958"
+    },
+    {
+      "漏洞ID": "7994253162",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.123",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "90ca1a1f1c23c072aa7710d4c51d6f093e76a1f57b71c3c6c7132268417da9fa"
+    },
+    {
+      "漏洞ID": "7905472624",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.121",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "9b7cae847bb1bd2caac7e744dfa8fa8a06deadc0359612bfbf01495e80c7802d"
+    },
+    {
+      "漏洞ID": "7905901453",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "b1908699db52988568583ed605023353de653ed24bc91ad35d5317467f6a022d"
+    },
+    {
+      "漏洞ID": "7993898958",
+      "CVE": "CVE-2026-31431",
+      "容器/工作负载": "",
+      "资产IP": "10.84.5.134",
+      "漏洞名称": "ALINUX3-SA-2026:0087: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "c2fa90226e1deb9d0a3fc85021bfc89c9e1a61bc105a1b14ab753857f1380f1b"
+    },
+    {
+      "漏洞ID": "8035506191",
+      "CVE": "CVE-2026-42945",
+      "容器/工作负载": "17b71bd22b949997a7c4b2b0eeceaa416dd36f7debaf566e4b003f9b17a97eb6",
+      "资产IP": "10.84.6.122",
+      "漏洞名称": "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞 (CVE-2026-42945)",
+      "match_key": "cf71bc756031ff96781faf4cd82fa1234192ed510c220f4fe29497e90f94aafe"
+    },
+    {
+      "漏洞ID": "7905638222",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.182",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "de82cadb349242ee8b079843d6bf7d038d08c00e8fe6f2e790d8ec1422d272da"
+    },
+    {
+      "漏洞ID": "8035277054",
+      "CVE": "CVE-2026-42945",
+      "容器/工作负载": "f87c92a035ffa35d981e45578ec3a44df5379294b3ac34bb3ea41eabd440b3e0",
+      "资产IP": "10.84.6.122",
+      "漏洞名称": "NGINX ngx_http_rewrite_module 堆缓冲区溢出漏洞 (CVE-2026-42945)",
+      "match_key": "eb3fb96a9b722d24a288351374ac63d07a0bc700ae31b83459cac73d9111002c"
+    },
+    {
+      "漏洞ID": "7905640126",
+      "CVE": "CVE-2023-5197",
+      "容器/工作负载": "",
+      "资产IP": "10.84.6.123",
+      "漏洞名称": "ALINUX3-SA-2026:0070: cloud-内核 bugfix,enhancement 和 安全更新",
+      "match_key": "fdc8ca58e07ae2c12fac6ab997e03880b350627f3fd6bb38ce40438e2f9e2661"
+    }
+  ],
+  "appeared": []
+}

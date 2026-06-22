@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.db
+data/
+.env
+.git/
+.gitignore
+*.md
+analyze_dedup*.py
+test_import.py
+terminals/

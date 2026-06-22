@@ -1,0 +1,92 @@
+name: vuln-mgmt-v2
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vuln-mgmt-v2-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vuln}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vuln123}
+      POSTGRES_DB: ${POSTGRES_DB:-vuln_mgmt}
+    ports:
+      # 数据库仅本机可连，勿对内网开放 5432
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # ── PostgreSQL 性能调优（适用于 4C8G 服务器）──
+    command: >
+      -c shared_buffers=2048MB
+      -c effective_cache_size=6144MB
+      -c work_mem=64MB
+      -c maintenance_work_mem=256MB
+      -c max_connections=50
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+      -c wal_buffers=64MB
+      -c checkpoint_completion_target=0.9
+      -c default_statistics_target=100
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vuln} -d ${POSTGRES_DB:-vuln_mgmt}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # ── 资源限制 ──
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+
+  api:
+    build: .
+    container_name: vuln-mgmt-v2-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-vuln}:${POSTGRES_PASSWORD:-vuln123}@db:5432/${POSTGRES_DB:-vuln_mgmt}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      WORKERS: ${WORKERS:-4}
+    ports:
+      # 0.0.0.0 表示内网同事可通过本机 IP 访问
+      - "0.0.0.0:${API_PORT:-8001}:8000"
+    volumes:
+      - uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    # ── 资源限制 ──
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
+
+  redis:
+    image: redis:7-alpine
+    container_name: vuln-mgmt-v2-redis
+    restart: unless-stopped
+    command: redis-server --save 60 1 --maxmemory 128mb --maxmemory-policy allkeys-lru
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redisdata:/data
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+        reservations:
+          memory: 64M
+
+volumes:
+  pgdata:
+    name: vuln-mgmt-v2-pgdata
+  uploads:
+    name: vuln-mgmt-v2-uploads
+  redisdata:
+    name: vuln-mgmt-v2-redisdata

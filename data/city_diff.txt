@@ -1,0 +1,73 @@
+﻿=== 系统 parse_excel + 三字段指纹 ===
+5.25: 55 行, 6.1: 66 行
+不变 39, 关闭 16, 新增 27
+
+=== Excel 列差异 ===
+5.25 独有列: ['RASP是否支持防护', 'RASP防护状态', '修复原因', '修复建议', '修复版本号', '命名空间', '容器ID', '容器名称', '扩展信息', '扫描类型', '漏洞地址', '镜像名称', '集群ID', '集群名称']
+6.1 独有列: ['修复命令']
+6.1 缺少容器名称: True
+
+=== 6.1 作用域统计（系统解析）===
+container_name 为空 → __HOST__: 66/66
+
+=== 读取导出结果表 ===
+文件: 漏洞比对结果_CityTracking.xlsx, sheets: ['汇总', '新增', '关闭', '不变']
+关闭 sheet 列: ['漏洞ID', '漏洞名称', 'CVE编号', '漏洞地址', '修复紧急度', '影响资产ID', '影响资产IP（公网）', '影响资产IP（私网）', '影响资产备注名称', '客户端状态', '服务器状态', '分组', '分组ID', '集群名称', '集群ID', '命名空间', '容器名称', '容器ID', '镜像名称', '首次发现时间', '最近一次发现时间', '处理时间', '漏洞说明', '漏洞状态', '修复版本号', '修复建议', '修复原因', '扫描类型', 'RASP是否支持防护', 'RASP防护状态', '扩展信息', '标签', '比对键']
+新增 sheet 列: ['漏洞ID', '漏洞名称', '修复紧急度', '影响资产ID', '影响资产IP（公网）', '影响资产IP（私网）', '影响资产备注名称', '客户端状态', '服务器状态', '分组', '分组ID', '首次发现时间', '最近一次发现时间', '处理时间', '漏洞说明', '漏洞状态', '修复命令', 'CVE编号', '标签', '比对键']
+不变 sheet 列: ['漏洞ID', '漏洞名称', '修复紧急度', '影响资产ID', '影响资产IP（公网）', '影响资产IP（私网）', '影响资产备注名称', '客户端状态', '服务器状态', '分组', '分组ID', '首次发现时间', '最近一次发现时间', '处理时间', '漏洞说明', '漏洞状态', '修复命令', 'CVE编号', '标签', '比对键']
+
+导出表: 不变 43, 关闭 12, 新增 23
+
+=== 差异核心（比对键层面）===
+导出「不变」但系统无法两边同时命中: 4
+  [导出不变/系统分裂] i-uf65v5fds4mmwlrfvb7r||fis||Spring Cloud Gateway WebFlux SpEL 表达式注入漏洞（CVE-2025-41253）
+  [导出不变/系统分裂] i-uf65v5fds4mmwlrfvb7r||fis||Spring Cloud Gateway 代码执行漏洞（CVE-2025-41243）
+  [导出不变/系统分裂] i-uf6b29j00cczqvn2tva8||fis||Spring Cloud Gateway WebFlux SpEL 表达式注入漏洞（CVE-2025-41253）
+  [导出不变/系统分裂] i-uf6b29j00cczqvn2tva8||fis||Spring Cloud Gateway 代码执行漏洞（CVE-2025-41243）
+
+系统判关闭、导出表未列入关闭: 4
+  [系统关闭] i-uf65v5fds4mmwlrfvb7r||fis||Spring Cloud Gateway WebFlux SpEL 表达式注入漏洞（CVE-2025-41253）
+  [系统关闭] i-uf65v5fds4mmwlrfvb7r||fis||Spring Cloud Gateway 代码执行漏洞（CVE-2025-41243）
+  [系统关闭] i-uf6b29j00cczqvn2tva8||fis||Spring Cloud Gateway WebFlux SpEL 表达式注入漏洞（CVE-2025-41253）
+  [系统关闭] i-uf6b29j00cczqvn2tva8||fis||Spring Cloud Gateway 代码执行漏洞（CVE-2025-41243）
+
+导出表关闭、系统未判关闭: 0
+
+=== 疑似「公告编号更新」配对（同资产+scope，漏洞名不同）===
+  关: ALINUX3-SA-2026:0078: vim  安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0081: openssh 安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0086: python3  安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0078: vim  安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0081: openssh 安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0086: python3  安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新
+  增: ALINUX3-SA-2026:0103: sudo  安全更新
+
+  关: ALINUX3-SA-2026:0078: vim  安全更新
+  增: ALINUX3-SA-2026:0091: nghttp2  安全更新
+
+  关: ALINUX3-SA-2026:0081: openssh 安全更新
+  增: ALINUX3-SA-2026:0091: nghttp2  安全更新
+
+  关: ALINUX3-SA-2026:0086: python3  安全更新
+  增: ALINUX3-SA-2026:0091: nghttp2  安全更新
+
+  关: ALINUX3-SA-2026:0089: cloud-内核 bugfix,enhancement 和 安全更新
+  增: ALINUX3-SA-2026:0091: nghttp2  安全更新
+
+配对约 12 组

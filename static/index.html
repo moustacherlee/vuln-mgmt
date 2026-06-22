@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漏洞管理系统</title>
+  <link rel="stylesheet" href="/static/style.css?v=20260617" />
+  <script>
+    if (!localStorage.getItem("token")) location.replace("/login");
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1>漏洞管理系统</h1>
+        <p class="subtitle">按业务系统分表 · 先选系统再操作 · 扫描对账与台账共用同一张库表</p>
+      </div>
+      <div class="header-user">
+        <span id="userInfo"></span>
+        <button class="btn" id="logoutBtn">退出</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ── 平台系统面板 ──────────────────────────────────────── -->
+    <section class="panel platform-panels" id="platformPanels">
+      <div class="platform-panels-head">
+        <h2>业务系统</h2>
+        <div class="platform-panels-actions">
+          <button class="btn primary" id="initSystemBtn">初始化新系统</button>
+          <button class="btn" id="sysRefreshBtn">刷新</button>
+        </div>
+      </div>
+      <div id="platformPanelsBody">
+        <p class="hint-text">暂无系统，点击「初始化新系统」导入第一个业务系统。</p>
+      </div>
+    </section>
+
+    <!-- ── 当前系统操作栏 ────────────────────────────────────── -->
+    <section class="panel system-active-bar hidden" id="systemActiveBar">
+      <div class="system-active-row">
+        <div class="system-active-info">
+          <span class="system-active-name" id="systemActiveName"></span>
+          <span class="system-active-table" id="systemActiveTable"></span>
+          <span class="system-active-platform hidden" id="systemActivePlatform"></span>
+        </div>
+        <div class="system-bar-actions" id="systemModeActions">
+          <button class="btn" id="addColumnBtn">添加列</button>
+          <button class="btn" id="addRecordBtn">新增记录</button>
+          <button class="btn danger" id="deleteSystemBtn">删除当前系统</button>
+        </div>
+      </div>
+
+    <nav class="main-tabs" id="mainTabs">
+      <button class="main-tab active" data-mode="system">系统台账</button>
+      <button class="main-tab" data-mode="scanner">扫描对账</button>
+    </nav>
+
+    <div id="scannerImportPanel" class="panel hidden">
+      <div class="panel-head">
+        <h2>导入扫描结果</h2>
+        <p>与<strong id="scannerTargetTable">（未选系统）</strong>比对；按<strong>数据指纹</strong>识别同一漏洞。匹配且扫描列无变化则不写库；扩展列永不覆盖。A=B：导出行数 = 仍关注总数</p>
+      </div>
+      <div class="import-row">
+        <input type="file" id="importFile" accept=".xlsx,.xls,.csv" />
+        <button class="btn primary" id="importBtn">上传并比对</button>
+      </div>
+      <div id="importResult" class="import-result hidden"></div>
+    </div>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <section class="panel hidden" id="systemDataPanel">
+      <div class="scope-tabs" id="scopeTabs">
+        <button class="scope-tab active" data-scope="active">仍关注</button>
+        <button class="scope-tab" data-scope="history">历史留存</button>
+        <button class="scope-tab" data-scope="all">全部</button>
+      </div>
+
+      <div class="panel-head filter-head">
+        <div>
+          <h2 id="systemTableTitle">数据列表</h2>
+          <p>点击 ▾ 或表格单元格可筛选；在<strong id="scopeHint">仍关注</strong>范围内多条件 AND 联动</p>
+        </div>
+        <div class="filter-head-actions">
+          <button class="btn" id="sysFilterOrderBtn" type="button">筛选顺序</button>
+          <button class="btn" id="sysClearFiltersBtn">清空条件</button>
+        </div>
+      </div>
+      <div class="filter-grid" id="sysFilterGrid"></div>
+      <div class="filter-tags" id="sysFilterTags"></div>
+      <div class="toolbar report-import-toolbar">
+        <span class="result-count" id="sysResultCount"></span>
+        <div class="toolbar-right">
+          <button class="btn primary" id="exportReportBtn" type="button">导出报表</button>
+          <label class="btn file-btn">
+            导入报表更新
+            <input type="file" id="reportImportFile" accept=".xlsx,.xls,.csv" hidden />
+          </label>
+        </div>
+      </div>
+      <p class="hint-text report-import-hint">「导入报表更新」：须含<strong>记录ID</strong>，仅更新库中已有行、可补充新列；不增删行。空单元格不覆盖原值。</p>
+      <div id="reportImportResult" class="import-result hidden"></div>
+      <div class="table-wrap">
+        <table class="sys-wide-table">
+          <thead id="sysTableHead"></thead>
+          <tbody id="sysTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="sysPagination"></div>
+    </section>
+
+    <section class="panel empty-system-panel hidden" id="emptySystemPanel">
+      <h2>尚未选择系统</h2>
+      <p>请点击上方平台面板中的系统卡片。</p>
+    </section>
+  </main>
+
+  <dialog id="initSystemDialog">
+    <form id="initSystemForm">
+      <div class="dialog-head">
+        <h3>初始化业务系统</h3>
+        <button type="button" class="icon-btn" id="closeInitDialog">×</button>
+      </div>
+      <p class="hint-text">上传 Excel 首行作为表头，在 PostgreSQL 创建独立物理表（sys_表名）并导入数据。<br>选择对应平台后，后续扫描对账将使用该平台的解析规则和身份指纹算法。</p>
+      <div class="form-grid">
+        <label>系统显示名称<input name="display_name" required placeholder="如：Asia Ali云安全中心" /></label>
+        <label>漏洞扫描平台<select name="platform_slug" id="initPlatformSelect">
+            <option value="">— 通用（不绑定平台） —</option>
+          </select>
+          <span class="field-hint">绑定后扫描对账将自动匹配对应平台适配器；通用模式仅支持台账管理</span>
+        </label>
+        <label>数据库表名（英文）<input name="table_name" required pattern="[a-z][a-z0-9_]{0,62}" placeholder="如：asia_ali_cloud" />
+          <span class="field-hint">小写字母开头；实际表名为 sys_表名</span>
+        </label>
+        <label class="full">初始文件（Excel 或 CSV）<input type="file" name="file" accept=".xlsx,.xls,.csv" required /></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancelInitBtn">取消</button>
+        <button type="submit" class="btn primary">创建并导入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="exportReportDialog">
+    <form id="exportReportForm">
+      <div class="dialog-head">
+        <h3>导出报表</h3>
+        <button type="button" class="icon-btn" id="closeExportDialog">×</button>
+      </div>
+      <p class="hint-text">导出范围与当前<strong id="exportScopeHint">仍关注</strong>一致，并应用已选筛选条件。<br><span id="exportCountHint">打开对话框时自动查询匹配行数…</span></p>
+      <div class="export-template-bar">
+        <label class="export-template-select-label">导出模板
+          <select id="exportTemplateSelect" class="export-template-select">
+            <option value="">— 手动选择字段 —</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="exportSaveTemplateBtn">存为模板</button>
+        <button type="button" class="btn danger" id="exportDeleteTemplateBtn">删除模板</button>
+      </div>
+      <p class="hint-text export-template-hint">模板保存在数据库中（按系统），迁移时随 PostgreSQL 一并带走；带 ★ 为默认模板。</p>
+      <div class="export-field-actions">
+        <button type="button" class="btn" id="exportSelectAllBtn">全选</button>
+        <button type="button" class="btn" id="exportSelectNoneBtn">全不选</button>
+      </div>
+      <ul id="exportFieldList" class="sortable-list export-field-list"></ul>
+      <div id="exportProgress" class="export-progress hidden">
+        <div class="export-progress-bar"><div class="export-progress-fill"></div></div>
+        <span class="export-progress-text">正在生成文件…</span>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancelExportBtn">取消</button>
+        <button type="submit" class="btn primary" id="exportSubmitBtn">下载 Excel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="addColumnDialog">
+    <form id="addColumnForm">
+      <div class="dialog-head">
+        <h3>添加自定义列</h3>
+        <button type="button" class="icon-btn" id="closeAddColumnDialog">×</button>
+      </div>
+      <p class="hint-text">新列将 ALTER TABLE 写入当前系统物理表，并出现在筛选与表格中。</p>
+      <div class="form-grid">
+        <label class="full">列显示名称<input name="label" required maxlength="128" placeholder="如：修复负责人" /></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancelAddColumnBtn">取消</button>
+        <button type="submit" class="btn primary">添加</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="filterOrderDialog">
+    <form id="filterOrderForm">
+      <div class="dialog-head">
+        <h3 id="filterOrderDialogTitle">筛选字段顺序</h3>
+        <button type="button" class="icon-btn" id="closeFilterOrderDialog">×</button>
+      </div>
+      <p class="hint-text" id="filterOrderHint">拖动左侧手柄，或直接改序号；系统台账与扫描对账各自保存，随库迁移。</p>
+      <ul id="filterOrderList" class="sortable-list"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="resetFilterOrderBtn">恢复默认</button>
+        <button type="button" class="btn" id="cancelFilterOrderBtn">取消</button>
+        <button type="submit" class="btn primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sysRecordDialog">
+    <form id="sysRecordForm">
+      <div class="dialog-head">
+        <h3 id="sysRecordDialogTitle">编辑记录</h3>
+        <button type="button" class="icon-btn" id="closeSysRecordDialog">×</button>
+      </div>
+      <div id="sysRecordFields" class="form-grid"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancelSysRecordBtn">取消</button>
+        <button type="submit" class="btn primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js?v=20260617a"></script>
+</body>
+</html>

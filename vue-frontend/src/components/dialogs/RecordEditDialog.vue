@@ -112,7 +112,7 @@ watch(() => ui.dialogStates.recordEdit, async (val) => {
       if (!formData[c.key]) formData[c.key] = ''
     })
   }
-})
+}, { immediate: true, flush: 'post' })
 
 async function save() {
   saving.value = true

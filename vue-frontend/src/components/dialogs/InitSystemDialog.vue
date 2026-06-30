@@ -64,15 +64,15 @@ const form = reactive({
   platformSlug: '',
 })
 
-watch(() => ui.dialogStates.initSystem, async (val) => {
+watch(() => ui.dialogStates.initSystem, (val) => {
   if (val) {
     form.displayName = ''
     form.tableName = ''
     form.platformSlug = ''
     if (fileRef.value) fileRef.value.value = ''
-    await systems.fetchPlatforms()
+    systems.fetchPlatforms()
   }
-})
+}, { immediate: true, flush: 'post' })
 
 async function submit() {
   const file = fileRef.value?.files?.[0]

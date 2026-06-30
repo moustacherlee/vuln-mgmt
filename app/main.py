@@ -451,6 +451,12 @@ def create_app() -> FastAPI:
                 "reconcile_diff": last.reconcile_diff,
                 "reconcile_message": last.reconcile_message,
                 "last_import_at": last.finished_at,
+                "last_filename": last.filename,
+                "batch_new_added": last.new_added,
+                "batch_closed": last.closed,
+                "batch_unchanged": last.unchanged,
+                "batch_updated": last.updated,
+                "batch_reopened": last.reopened,
                 "active_total": stats["active_total"],
             }
         b = stats["active_total"]
@@ -464,6 +470,12 @@ def create_app() -> FastAPI:
             "reconcile_diff": None,
             "reconcile_message": f"尚无导入记录。库表 {system.physical_table} 仍关注 B={b}。请先选择本系统并上传 Excel。",
             "last_import_at": None,
+            "last_filename": None,
+            "batch_new_added": None,
+            "batch_closed": None,
+            "batch_unchanged": None,
+            "batch_updated": None,
+            "batch_reopened": None,
             "active_total": b,
         }
 

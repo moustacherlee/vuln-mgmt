@@ -78,7 +78,7 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import SystemActiveBar from '@/components/layout/SystemActiveBar.vue'
 import ScannerImportPanel from '@/components/import/ScannerImportPanel.vue'
@@ -121,12 +121,23 @@ async function handleReportImport(e) {
   }
 }
 
-onMounted(async () => {
-  if (systems.current) {
-    await records.fetchStatusOptions()
-    await records.fetchStats()
-    await records.refreshTable()
-  }
+async function loadSystemData() {
+  if (!systems.current) return
+  await records.fetchStatusOptions()
+  await records.fetchStats()
+  await records.refreshTable()
+}
+
+onMounted(() => {
+  loadSystemData()
+})
+
+// Watch for system changes (initial load from sidebar may happen after mount)
+watch(() => systems.currentSlug, () => {
+  records.filters = {}
+  records.page = 0
+  records.scope = 'active'
+  loadSystemData()
 })
 </script>
 

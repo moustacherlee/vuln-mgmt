@@ -54,6 +54,7 @@ services:
       - "0.0.0.0:${API_PORT:-8001}:8000"
     volumes:
       - uploads:/app/data/uploads
+      - ./static:/app/static
     depends_on:
       db:
         condition: service_healthy

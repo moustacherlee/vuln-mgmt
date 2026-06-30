@@ -50,6 +50,15 @@ const dialogRef = ref(null)
 const listRef = ref(null)
 const draft = ref([])
 
+// Sync state when browser closes dialog (e.g. Escape key)
+onMounted(() => {
+  dialogRef.value?.addEventListener('close', () => {
+    if (ui.dialogStates.filterOrder) {
+      ui.closeDialog('filterOrder')
+    }
+  })
+})
+
 const modeLabel = computed(() => ui.mode === 'scanner' ? '扫描对账' : '系统台账')
 
 function getLabel(key) {
@@ -166,8 +175,10 @@ function reorder(dragKey, dropKey) {
 }
 
 watch(() => ui.dialogStates.filterOrder, (val) => {
-  if (val) loadDraft()
-})
+  if (val) {
+    loadDraft()
+  }
+}, { flush: 'post' })
 </script>
 
 <style scoped>

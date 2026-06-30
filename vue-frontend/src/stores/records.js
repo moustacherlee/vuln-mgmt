@@ -218,5 +218,6 @@ export const useRecordsStore = defineStore('records', () => {
     setScope, setFilter, removeFilter, clearFilters,
     nextPage, prevPage,
     saveRecord, deleteRecord,
+    buildParams, buildTableParams,
   }
 })

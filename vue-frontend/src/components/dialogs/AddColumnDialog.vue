@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useSystemsStore } from '@/stores/systems'
 import { useUiStore } from '@/stores/ui'
 
@@ -30,6 +30,12 @@ const ui = useUiStore()
 
 const label = ref('')
 const submitting = ref(false)
+
+watch(() => ui.dialogStates.addColumn, (val) => {
+  if (val) {
+    label.value = ''
+  }
+}, { immediate: true, flush: 'post' })
 
 async function submit() {
   if (!label.value.trim()) return

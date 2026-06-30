@@ -16,13 +16,17 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useSystemsStore } from '@/stores/systems'
 import { useUiStore } from '@/stores/ui'
 
 const systems = useSystemsStore()
 const ui = useUiStore()
 const deleting = ref(false)
+
+watch(() => ui.dialogStates.deleteSystem, (val) => {
+  // dialog shown via open attribute
+}, { immediate: true, flush: 'post' })
 
 async function confirm() {
   deleting.value = true

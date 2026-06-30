@@ -8,7 +8,8 @@
       <div class="dialog-body">
         <p class="hint-text">
           导出范围与当前 <strong>{{ scopeLabel }}</strong> 一致，并应用已选筛选条件。<br />
-          <span :class="countClass">{{ countHint }}</span>
+          <span v-if="errorMsg" class="count-error">{{ errorMsg }}</span>
+          <span v-else :class="countClass">{{ countHint }}</span>
         </p>
 
         <!-- 模板 -->
@@ -32,9 +33,12 @@
           <button type="button" class="btn sm" @click="checkAll(false)">全不选</button>
         </div>
 
+        <!-- 加载中 -->
+        <div v-if="loading" class="muted text-sm" style="padding: 20px; text-align: center;">正在加载导出配置…</div>
+
         <!-- 字段列表 -->
-        <ul class="export-field-list">
-          <li v-for="(key, idx) in exportFieldOrder" :key="key">
+        <ul v-else class="export-field-list">
+          <li v-for="key in exportFieldOrder" :key="key">
             <label class="export-field-label">
               <input type="checkbox" :value="key" v-model="checkedFields" />
               <span>{{ getLabel(key) }}</span>
@@ -61,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useSystemsStore } from '@/stores/systems'
 import { useRecordsStore } from '@/stores/records'
 import { useUiStore } from '@/stores/ui'
@@ -74,8 +78,11 @@ const records = useRecordsStore()
 const ui = useUiStore()
 const { canEdit } = useRole()
 
+const dialogRef = ref(null)
 const exporting = ref(false)
+const loading = ref(false)
 const progressPct = ref(0)
+const errorMsg = ref('')
 let progressTimer = null
 
 const SCOPE_LABELS = { active: '仍关注', history: '历史留存', all: '全部' }
@@ -87,6 +94,15 @@ const templates = ref([])
 const selectedTemplateId = ref('')
 const totalCount = ref(null)
 const maxRows = ref(null)
+
+// Sync state when browser closes dialog (e.g. Escape key)
+onMounted(() => {
+  dialogRef.value?.addEventListener('close', () => {
+    if (ui.dialogStates.export) {
+      ui.closeDialog('export')
+    }
+  })
+})
 
 const scopeLabel = computed(() => SCOPE_LABELS[exportScope.value] || exportScope.value)
 
@@ -108,8 +124,10 @@ function getLabel(key) {
   return exportColumns.value.find((c) => c.key === key)?.label || key
 }
 
-watch(() => ui.dialogStates.export, async (val) => {
-  if (!val || !systems.current) return
+async function loadExportData() {
+  if (!systems.current) return
+  loading.value = true
+  errorMsg.value = ''
   exportScope.value = records.scope
   selectedTemplateId.value = ''
   totalCount.value = null
@@ -148,10 +166,19 @@ watch(() => ui.dialogStates.export, async (val) => {
     totalCount.value = countData.total
     maxRows.value = countData.max_export_rows
   } catch (err) {
-    ui.showToast(err.message, 'error')
-    ui.closeDialog('export')
+    errorMsg.value = err.message || '加载导出配置失败'
+    // Keep dialog open so user can see the error
+  } finally {
+    loading.value = false
   }
-})
+}
+
+watch(() => ui.dialogStates.export, (val) => {
+  if (val) {
+    if (!systems.current) return
+    loadExportData()
+  }
+}, { immediate: true, flush: 'post' })
 
 function checkAll(on) {
   checkedFields.value = on ? [...exportFieldOrder.value] : []

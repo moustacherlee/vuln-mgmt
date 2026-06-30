@@ -30,7 +30,9 @@ export const useUiStore = defineStore('ui', () => {
   }
 
   function openDialog(name) {
+    console.log('[UI Store] openDialog called:', name)
     dialogStates.value[name] = true
+    console.log('[UI Store] dialogStates after open:', { ...dialogStates.value })
   }
 
   function closeDialog(name) {
